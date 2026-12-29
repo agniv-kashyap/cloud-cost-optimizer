@@ -39,14 +39,22 @@ cloud-cost-optimizer/
 ├── schemas.py            # Pydantic models (validation + JSON Schema export)
 ├── exporter.py           # export folder + HTML report
 ├── templates/report.html # HTML report template
+├── exports/              # checked-in, timestamped exported reports
+│   └── report_<timestamp>/
+│       ├── cost_optimization_report.json
+│       ├── mock_billing.json
+│       ├── project_description.txt
+│       ├── project_profile.json
+│       └── report.html
 ├── schemas/              # generated JSON Schema files
 ├── samples/              # sample input, profile, billing and report
 ├── .env.example          # Gemini configuration template
 └── requirements.txt
 ```
 
-The generated working files are written to `output/` (ignored by Git); `samples/`
-contains checked-in example artifacts.
+The generated working files are written to `output/` (ignored by Git). Exported
+reports are saved in timestamped folders under `exports/` and are checked in;
+`samples/` contains checked-in example artifacts.
 
 ## Setup
 
