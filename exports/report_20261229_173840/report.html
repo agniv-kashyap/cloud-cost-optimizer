@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost Optimization Report – Food Delivery App</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; margin: 0; background: #f5f6f8; color: #1f2933; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  .muted { color: #616e7c; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .card .label { font-size: 13px; color: #616e7c; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .over { color: #c0392b; } .under { color: #1e8449; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  th, td { padding: 10px 14px; text-align: left; font-size: 14px; border-bottom: 1px solid #eef0f3; }
+  th { background: #fafbfc; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  .bar { height: 8px; background: #3b6fd8; border-radius: 4px; }
+  .rec { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .rec h3 { margin: 0 0 6px; font-size: 16px; }
+  .tags span { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef2fb; color: #2c4f9e; margin: 0 6px 6px 0; }
+  .tags .low { background: #e8f6ee; color: #1e8449; } .tags .medium { background: #fdf3e1; color: #9a6700; } .tags .high { background: #fdeaea; color: #c0392b; }
+  .rec ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+  .rec p { margin: 6px 0; font-size: 14px; }
+  .save { font-weight: 600; color: #1e8449; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Food Delivery App</h1>
+  <div class="muted">Cloud cost optimization report · generated 29 Dec 2026, 17:38</div>
+  <p class="muted">A food delivery application designed for 10,000 users per month, hosted on AWS with a focus on scalability and cost efficiency.</p>
+
+  <div class="cards">
+    <div class="card"><div class="label">Total monthly cost</div><div class="value">₹36,645</div></div>
+    <div class="card"><div class="label">Monthly budget</div><div class="value">₹50,000</div></div>
+    <div class="card"><div class="label">Budget variance</div>
+      <div class="value under">
+        ₹-13,355
+      </div>
+      <div class="muted">Within budget</div>
+    </div>
+    <div class="card"><div class="label">Potential savings</div><div class="value under">₹10,810</div>
+      <div class="muted">29.5% of current cost</div></div>
+  </div>
+
+  
+  <h2>Tech stack</h2>
+  <table>
+    <tr><th>backend</th><td>Node.js</td></tr><tr><th>database</th><td>PostgreSQL</td></tr><tr><th>storage</th><td>object storage</td></tr><tr><th>monitoring</th><td>monitoring</td></tr><tr><th>analytics</th><td>analytics</td></tr><tr><th>hosting</th><td>AWS</td></tr>
+  </table>
+  
+
+  <h2>Cost by service</h2>
+  <table>
+    <tr><th>Service</th><th style="width:45%"></th><th class="num">Monthly cost</th></tr>
+    
+    <tr>
+      <td>EC2 <strong class="over">· high cost</strong></td>
+      <td><div class="bar" style="width: 100.0%"></div></td>
+      <td class="num">₹13,075</td>
+    </tr>
+    
+    <tr>
+      <td>RDS <strong class="over">· high cost</strong></td>
+      <td><div class="bar" style="width: 99.4%"></div></td>
+      <td class="num">₹13,000</td>
+    </tr>
+    
+    <tr>
+      <td>CloudFront</td>
+      <td><div class="bar" style="width: 42.8%"></div></td>
+      <td class="num">₹5,600</td>
+    </tr>
+    
+    <tr>
+      <td>Elastic Load Balancing</td>
+      <td><div class="bar" style="width: 17.2%"></div></td>
+      <td class="num">₹2,255</td>
+    </tr>
+    
+    <tr>
+      <td>CloudWatch</td>
+      <td><div class="bar" style="width: 13.0%"></div></td>
+      <td class="num">₹1,700</td>
+    </tr>
+    
+    <tr>
+      <td>S3</td>
+      <td><div class="bar" style="width: 7.4%"></div></td>
+      <td class="num">₹970</td>
+    </tr>
+    
+    <tr>
+      <td>Route 53</td>
+      <td><div class="bar" style="width: 0.3%"></div></td>
+      <td class="num">₹45</td>
+    </tr>
+    
+  </table>
+
+  <h2>Recommendations (8)</h2>
+  
+  <div class="rec">
+    <h3>1. Migrate logs and metrics to self-hosted Prometheus and Grafana</h3>
+    <div class="tags">
+      <span>CloudWatch</span>
+      <span>open source</span>
+      <span class="medium">effort: medium</span>
+      <span class="low">risk: low</span>
+      <span>Open Source</span><span>AWS</span>
+    </div>
+    <p>Replace CloudWatch detailed monitoring, custom alarms, and dashboards with a self-hosted Prometheus and Grafana setup running on an EC2 instance.</p>
+    <p>Current cost ₹1,700 → <span class="save">save up to ₹1,200/month</span></p>
+    <ol><li>Deploy Prometheus and Grafana Docker containers on the backend worker or API instance</li><li>Configure Node Exporter and application endpoints to push or expose metrics</li><li>Recreate vital operational dashboards in Grafana and disable CloudWatch custom metrics and detailed monitoring</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>2. Move static media assets to Cloudflare R2 for zero egress fees</h3>
+    <div class="tags">
+      <span>CloudFront</span>
+      <span>alternative provider</span>
+      <span class="medium">effort: medium</span>
+      <span class="low">risk: low</span>
+      <span>Cloudflare</span><span>AWS</span>
+    </div>
+    <p>Utilize Cloudflare R2 object storage combined with Cloudflare CDN to eliminate expensive AWS CloudFront data transfer out costs.</p>
+    <p>Current cost ₹5,600 → <span class="save">save up to ₹3,500/month</span></p>
+    <ol><li>Create a Cloudflare R2 bucket and migrate existing restaurant menus and food images from S3</li><li>Configure Cloudflare custom domain caching rules for fast asset delivery</li><li>Update the application storage upload SDK to target Cloudflare R2 API endpoints</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>3. Transition S3 log archives to Glacier Intelligent-Tiering</h3>
+    <div class="tags">
+      <span>S3</span>
+      <span>storage tiering</span>
+      <span class="low">effort: low</span>
+      <span class="low">risk: low</span>
+      <span>AWS</span>
+    </div>
+    <p>Apply S3 Lifecycle policies to automatically move long-term application logs and backups into lower-cost archive tiers.</p>
+    <p>Current cost ₹970 → <span class="save">save up to ₹400/month</span></p>
+    <ol><li>Review bucket-food-app-logs and enable S3 Intelligent-Tiering or Glacier lifecycle rules</li><li>Set automatic transition rules to Glacier Flexible Archive for logs older than 30 days</li><li>Verify retention policies to ensure compliance without incurring unexpected retrieval fees</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>4. Utilize Google Cloud Free Tier for batch analytics processing</h3>
+    <div class="tags">
+      <span>EC2</span>
+      <span>free tier</span>
+      <span class="medium">effort: medium</span>
+      <span class="medium">risk: medium</span>
+      <span>GCP</span><span>AWS</span>
+    </div>
+    <p>Shift the scheduled batch analytics processing node to Google Cloud Platform using their Always Free e2-micro instance tier or similar trial credits.</p>
+    <p>Current cost ₹13,075 → <span class="save">save up to ₹1,875/month</span></p>
+    <ol><li>Export the analytics batch script and dependencies into a container image</li><li>Provision a GCP Compute Engine instance within the Always Free tier limits</li><li>Schedule the analytics cron job on the GCP instance and terminate the AWS EC2 analytics instance</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>5. Migrate PostgreSQL database to Azure Database for PostgreSQL Flexible Server</h3>
+    <div class="tags">
+      <span>RDS</span>
+      <span>alternative provider</span>
+      <span class="high">effort: high</span>
+      <span class="medium">risk: medium</span>
+      <span>Azure</span><span>AWS</span>
+    </div>
+    <p>Evaluate Azure&#39;s managed PostgreSQL offerings which frequently feature promotional pricing or better baseline performance ratios for t3-equivalent workloads.</p>
+    <p>Current cost ₹13,000 → <span class="save">save up to ₹3,000/month</span></p>
+    <ol><li>Spin up an Azure Database for PostgreSQL Flexible Server instance with equivalent specs</li><li>Perform a full database dump and restore into the new Azure PostgreSQL instance</li><li>Update application connection strings in Node.js backend environment variables and test connectivity</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>6. Optimize EC2 API servers with Compute Savings Plans</h3>
+    <div class="tags">
+      <span>EC2</span>
+      <span>reserved instances</span>
+      <span class="low">effort: low</span>
+      <span class="low">risk: low</span>
+      <span>AWS</span>
+    </div>
+    <p>Commit to a 1-year Compute Savings Plan for the primary and secondary API instances to secure a discount over on-demand rates.</p>
+    <p>Current cost ₹13,075 → <span class="save">save up to ₹2,700/month</span></p>
+    <ol><li>Analyze usage patterns for i-food-app-api-01 and i-food-app-api-02 over the last month</li><li>Purchase a 1-year No Upfront Compute Savings Plan via the AWS Cost Explorer console</li><li>Verify that hourly billing automatically applies the discounted rate to eligible instances</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>7. Downscale non-production RDS backups and single-AZ testing</h3>
+    <div class="tags">
+      <span>RDS</span>
+      <span>right sizing</span>
+      <span class="low">effort: low</span>
+      <span class="low">risk: low</span>
+      <span>AWS</span>
+    </div>
+    <p>Review automated snapshot retention windows and optimize backup storage volume to reduce unneeded snapshot accumulation.</p>
+    <p>Current cost ₹13,000 → <span class="save">save up to ₹2,500/month</span></p>
+    <ol><li>Modify RDS backup retention period from 30 days down to 7 days for non-critical point-in-time recovery</li><li>Delete obsolete manual database snapshots stored in db-postgresql-backup</li><li>Monitor backup storage usage to confirm cost reduction in the next billing cycle</li></ol>
+  </div>
+  
+  <div class="rec">
+    <h3>8. Use Route 53 traffic flow optimizations and alias records</h3>
+    <div class="tags">
+      <span>Route 53</span>
+      <span>optimization</span>
+      <span class="low">effort: low</span>
+      <span class="low">risk: low</span>
+      <span>AWS</span>
+    </div>
+    <p>Ensure DNS queries utilize Route 53 Alias records pointing to the Application Load Balancer to eliminate standard query charges where applicable.</p>
+    <p>Current cost ₹45 → <span class="save">save up to ₹10/month</span></p>
+    <ol><li>Audit hosted-zone-fooddelivery DNS records for any redundant standard CNAME lookups</li><li>Convert standard records pointing to AWS resources into Route 53 Alias targets</li><li>Confirm query resolution performance remains stable</li></ol>
+  </div>
+  
+
+  <p class="muted">Total potential savings count only the largest saving per service, because recommendations for the same service are alternatives.</p>
+</main>
+</body>
+</html>

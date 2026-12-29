@@ -1,0 +1,178 @@
+{
+  "project_name": "Food Delivery App",
+  "analysis": {
+    "total_monthly_cost": 36645.0,
+    "budget": 50000.0,
+    "budget_variance": -13355.0,
+    "service_costs": {
+      "EC2": 13075.0,
+      "RDS": 13000.0,
+      "CloudFront": 5600.0,
+      "Elastic Load Balancing": 2255.0,
+      "CloudWatch": 1700.0,
+      "S3": 970.0,
+      "Route 53": 45.0
+    },
+    "high_cost_services": {
+      "EC2": 13075.0,
+      "RDS": 13000.0
+    },
+    "is_over_budget": false
+  },
+  "recommendations": [
+    {
+      "title": "Migrate logs and metrics to self-hosted Prometheus and Grafana",
+      "service": "CloudWatch",
+      "current_cost": 1700.0,
+      "potential_savings": 1200.0,
+      "recommendation_type": "open_source",
+      "description": "Replace CloudWatch detailed monitoring, custom alarms, and dashboards with a self-hosted Prometheus and Grafana setup running on an EC2 instance.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Deploy Prometheus and Grafana Docker containers on the backend worker or API instance",
+        "Configure Node Exporter and application endpoints to push or expose metrics",
+        "Recreate vital operational dashboards in Grafana and disable CloudWatch custom metrics and detailed monitoring"
+      ],
+      "cloud_providers": [
+        "Open Source",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Move static media assets to Cloudflare R2 for zero egress fees",
+      "service": "CloudFront",
+      "current_cost": 5600.0,
+      "potential_savings": 3500.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Utilize Cloudflare R2 object storage combined with Cloudflare CDN to eliminate expensive AWS CloudFront data transfer out costs.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Create a Cloudflare R2 bucket and migrate existing restaurant menus and food images from S3",
+        "Configure Cloudflare custom domain caching rules for fast asset delivery",
+        "Update the application storage upload SDK to target Cloudflare R2 API endpoints"
+      ],
+      "cloud_providers": [
+        "Cloudflare",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Transition S3 log archives to Glacier Intelligent-Tiering",
+      "service": "S3",
+      "current_cost": 970.0,
+      "potential_savings": 400.0,
+      "recommendation_type": "storage_tiering",
+      "description": "Apply S3 Lifecycle policies to automatically move long-term application logs and backups into lower-cost archive tiers.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review bucket-food-app-logs and enable S3 Intelligent-Tiering or Glacier lifecycle rules",
+        "Set automatic transition rules to Glacier Flexible Archive for logs older than 30 days",
+        "Verify retention policies to ensure compliance without incurring unexpected retrieval fees"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Utilize Google Cloud Free Tier for batch analytics processing",
+      "service": "EC2",
+      "current_cost": 13075.0,
+      "potential_savings": 1875.0,
+      "recommendation_type": "free_tier",
+      "description": "Shift the scheduled batch analytics processing node to Google Cloud Platform using their Always Free e2-micro instance tier or similar trial credits.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Export the analytics batch script and dependencies into a container image",
+        "Provision a GCP Compute Engine instance within the Always Free tier limits",
+        "Schedule the analytics cron job on the GCP instance and terminate the AWS EC2 analytics instance"
+      ],
+      "cloud_providers": [
+        "GCP",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Migrate PostgreSQL database to Azure Database for PostgreSQL Flexible Server",
+      "service": "RDS",
+      "current_cost": 13000.0,
+      "potential_savings": 3000.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Evaluate Azure's managed PostgreSQL offerings which frequently feature promotional pricing or better baseline performance ratios for t3-equivalent workloads.",
+      "implementation_effort": "high",
+      "risk_level": "medium",
+      "steps": [
+        "Spin up an Azure Database for PostgreSQL Flexible Server instance with equivalent specs",
+        "Perform a full database dump and restore into the new Azure PostgreSQL instance",
+        "Update application connection strings in Node.js backend environment variables and test connectivity"
+      ],
+      "cloud_providers": [
+        "Azure",
+        "AWS"
+      ]
+    },
+    {
+      "title": "Optimize EC2 API servers with Compute Savings Plans",
+      "service": "EC2",
+      "current_cost": 13075.0,
+      "potential_savings": 2700.0,
+      "recommendation_type": "reserved_instances",
+      "description": "Commit to a 1-year Compute Savings Plan for the primary and secondary API instances to secure a discount over on-demand rates.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Analyze usage patterns for i-food-app-api-01 and i-food-app-api-02 over the last month",
+        "Purchase a 1-year No Upfront Compute Savings Plan via the AWS Cost Explorer console",
+        "Verify that hourly billing automatically applies the discounted rate to eligible instances"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Downscale non-production RDS backups and single-AZ testing",
+      "service": "RDS",
+      "current_cost": 13000.0,
+      "potential_savings": 2500.0,
+      "recommendation_type": "right_sizing",
+      "description": "Review automated snapshot retention windows and optimize backup storage volume to reduce unneeded snapshot accumulation.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Modify RDS backup retention period from 30 days down to 7 days for non-critical point-in-time recovery",
+        "Delete obsolete manual database snapshots stored in db-postgresql-backup",
+        "Monitor backup storage usage to confirm cost reduction in the next billing cycle"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    },
+    {
+      "title": "Use Route 53 traffic flow optimizations and alias records",
+      "service": "Route 53",
+      "current_cost": 45.0,
+      "potential_savings": 10.0,
+      "recommendation_type": "optimization",
+      "description": "Ensure DNS queries utilize Route 53 Alias records pointing to the Application Load Balancer to eliminate standard query charges where applicable.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Audit hosted-zone-fooddelivery DNS records for any redundant standard CNAME lookups",
+        "Convert standard records pointing to AWS resources into Route 53 Alias targets",
+        "Confirm query resolution performance remains stable"
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 10810.0,
+    "savings_percentage": 29.5,
+    "recommendations_count": 8,
+    "high_impact_recommendations": 0
+  }
+}
