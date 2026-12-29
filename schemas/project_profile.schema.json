@@ -1,0 +1,52 @@
+{
+  "properties": {
+    "name": {
+      "description": "Short descriptive project name",
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "budget_inr_per_month": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Monthly budget in INR, or null if not stated",
+      "title": "Budget Inr Per Month"
+    },
+    "description": {
+      "description": "1-2 sentence project summary",
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "tech_stack": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Component role -> technology, e.g. {'backend': 'nodejs'}",
+      "title": "Tech Stack",
+      "type": "object"
+    },
+    "non_functional_requirements": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Non Functional Requirements",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "description",
+    "tech_stack"
+  ],
+  "title": "ProjectProfile",
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost Optimization Report – {{ report.project_name }}</title>
+<style>
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; margin: 0; background: #f5f6f8; color: #1f2933; }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { margin: 0 0 4px; font-size: 26px; }
+  h2 { font-size: 18px; margin: 32px 0 12px; }
+  .muted { color: #616e7c; font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .card .label { font-size: 13px; color: #616e7c; }
+  .card .value { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  .over { color: #c0392b; } .under { color: #1e8449; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  th, td { padding: 10px 14px; text-align: left; font-size: 14px; border-bottom: 1px solid #eef0f3; }
+  th { background: #fafbfc; font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  .bar { height: 8px; background: #3b6fd8; border-radius: 4px; }
+  .rec { background: #fff; border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .rec h3 { margin: 0 0 6px; font-size: 16px; }
+  .tags span { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #eef2fb; color: #2c4f9e; margin: 0 6px 6px 0; }
+  .tags .low { background: #e8f6ee; color: #1e8449; } .tags .medium { background: #fdf3e1; color: #9a6700; } .tags .high { background: #fdeaea; color: #c0392b; }
+  .rec ol { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+  .rec p { margin: 6px 0; font-size: 14px; }
+  .save { font-weight: 600; color: #1e8449; }
+</style>
+</head>
+<body>
+<main>
+  <h1>{{ report.project_name }}</h1>
+  <div class="muted">Cloud cost optimization report · generated {{ generated_at }}</div>
+  {% if profile %}<p class="muted">{{ profile.description }}</p>{% endif %}
+
+  <div class="cards">
+    <div class="card"><div class="label">Total monthly cost</div><div class="value">{{ report.analysis.total_monthly_cost | inr }}</div></div>
+    <div class="card"><div class="label">Monthly budget</div><div class="value">{{ report.analysis.budget | inr }}</div></div>
+    <div class="card"><div class="label">Budget variance</div>
+      <div class="value {{ 'over' if report.analysis.is_over_budget else 'under' }}">
+        {{ '+' if report.analysis.budget_variance > 0 else '' }}{{ report.analysis.budget_variance | inr }}
+      </div>
+      <div class="muted">{{ 'Over budget' if report.analysis.is_over_budget else 'Within budget' }}</div>
+    </div>
+    <div class="card"><div class="label">Potential savings</div><div class="value under">{{ report.summary.total_potential_savings | inr }}</div>
+      <div class="muted">{{ '%.1f' | format(report.summary.savings_percentage) }}% of current cost</div></div>
+  </div>
+
+  {% if profile %}
+  <h2>Tech stack</h2>
+  <table>
+    {% for role, tech in profile.tech_stack.items() %}<tr><th>{{ role }}</th><td>{{ tech }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+
+  <h2>Cost by service</h2>
+  <table>
+    <tr><th>Service</th><th style="width:45%"></th><th class="num">Monthly cost</th></tr>
+    {% for service, cost in report.analysis.service_costs.items() %}
+    <tr>
+      <td>{{ service }}{% if service in report.analysis.high_cost_services %} <strong class="over">· high cost</strong>{% endif %}</td>
+      <td><div class="bar" style="width: {{ (cost / max_cost * 100) | round(1) }}%"></div></td>
+      <td class="num">{{ cost | inr }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>Recommendations ({{ report.summary.recommendations_count }})</h2>
+  {% for rec in report.recommendations %}
+  <div class="rec">
+    <h3>{{ loop.index }}. {{ rec.title }}</h3>
+    <div class="tags">
+      <span>{{ rec.service }}</span>
+      <span>{{ rec.recommendation_type | replace('_', ' ') }}</span>
+      <span class="{{ rec.implementation_effort }}">effort: {{ rec.implementation_effort }}</span>
+      <span class="{{ rec.risk_level }}">risk: {{ rec.risk_level }}</span>
+      {% for provider in rec.cloud_providers %}<span>{{ provider }}</span>{% endfor %}
+    </div>
+    <p>{{ rec.description }}</p>
+    <p>Current cost {{ rec.current_cost | inr }} → <span class="save">save up to {{ rec.potential_savings | inr }}/month</span></p>
+    <ol>{% for step in rec.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  </div>
+  {% endfor %}
+
+  <p class="muted">Total potential savings count only the largest saving per service, because recommendations for the same service are alternatives.</p>
+</main>
+</body>
+</html>

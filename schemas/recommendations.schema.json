@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "Recommendation": {
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "service": {
+          "description": "Must match a service in the billing data",
+          "minLength": 1,
+          "title": "Service",
+          "type": "string"
+        },
+        "current_cost": {
+          "minimum": 0,
+          "title": "Current Cost",
+          "type": "number"
+        },
+        "potential_savings": {
+          "minimum": 0,
+          "title": "Potential Savings",
+          "type": "number"
+        },
+        "recommendation_type": {
+          "enum": [
+            "open_source",
+            "free_tier",
+            "alternative_provider",
+            "right_sizing",
+            "reserved_instances",
+            "spot_instances",
+            "storage_tiering",
+            "autoscaling",
+            "serverless",
+            "caching",
+            "optimization"
+          ],
+          "title": "Recommendation Type",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "implementation_effort": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Implementation Effort",
+          "type": "string"
+        },
+        "risk_level": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "title": "Steps",
+          "type": "array"
+        },
+        "cloud_providers": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Cloud Providers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "title",
+        "service",
+        "current_cost",
+        "potential_savings",
+        "recommendation_type",
+        "description",
+        "implementation_effort",
+        "risk_level",
+        "steps",
+        "cloud_providers"
+      ],
+      "title": "Recommendation",
+      "type": "object"
+    }
+  },
+  "description": "What the LLM returns for step 3.",
+  "properties": {
+    "recommendations": {
+      "items": {
+        "$ref": "#/$defs/Recommendation"
+      },
+      "maxItems": 10,
+      "minItems": 6,
+      "title": "Recommendations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "recommendations"
+  ],
+  "title": "RecommendationList",
+  "type": "object"
+}
